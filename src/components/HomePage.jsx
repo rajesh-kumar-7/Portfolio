@@ -17,9 +17,8 @@ const HomePage = () => {
           <img src="coding.png" className=' h-5'></img>
           <p className="mouse-memoirs-regular text-red-400"> MERN stack developer</p>
         </div>
-        <div className="absolute mt-17 right-[16vw]" >
-          <img src='img.jpg' className="rounded-full object-cover object-top items-center w-90 h-90"></img>
-        </div>
+        <div className="flex gap-50">
+          
         <div className='ml-30 mt-20'>
           <p className='mouse-memoirs-regular text-black text-8xl'> Hello, i'm </p>
           <p className='mouse-memoirs-regular text-red-500 text-8xl'> RAJESH KUMAR </p>
@@ -38,6 +37,10 @@ const HomePage = () => {
             </button>
             </a>
           </div>
+        </div>
+        <div className=" mt-17 right-[16vw]" >
+          <img src='img.jpg' className="rounded-full object-cover object-top items-center w-90 h-90"></img>
+        </div>
         </div>
       </motion.section>
     </>
