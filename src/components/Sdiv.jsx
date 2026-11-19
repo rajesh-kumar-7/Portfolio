@@ -1,70 +1,33 @@
 import React from "react";
-import { motion } from "motion/react";
 
-const Sdiv = ({ src, text }) => {
+const Sdiv = ({ src, icon, text, level }) => {
   return (
-    <motion.div
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      whileHover={{
-        y: -6,
-        scale: 1.05,
-      }}
-      transition={{
-        duration: 0.4,
-        ease: "easeOut"
-      }}
-      viewport={{ once: true }}
-
-      className="
-      group
-      flex
-      items-center
-      gap-3
-      bg-white
-      border
-      border-gray-200
-      rounded-xl
-      p-3
-      shadow-sm
-      cursor-pointer
-      hover:shadow-lg
-      hover:border-red-400
-      transition-all
-      duration-300
-      "
-    >
-
-      <div className="
-        bg-gray-100
-        rounded-lg
-        p-2
-        group-hover:bg-red-100
-        transition
-      ">
-        <img
-          src={src}
-          alt={text}
-          className="
-          w-8
-          h-8
-          object-contain
-          "
-        />
+    <div className="group flex items-center gap-3 rounded-xl border-2 border-slate-900 bg-white p-2.5 sm:p-3 shadow-[2px_2px_0px_0px_#0f172a] hover:border-red-600 hover:shadow-[3px_3px_0px_0px_#ef4444] hover:-translate-y-0.5 transition-all duration-150">
+      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-slate-200 bg-slate-50 p-1.5 group-hover:bg-red-50 transition-colors">
+        {src ? (
+          <img
+            src={src}
+            alt={text}
+            className="h-full w-full object-contain filter group-hover:scale-110 transition duration-200"
+          />
+        ) : (
+          <span className="text-xl text-slate-700 group-hover:text-red-600 transition">
+            {icon}
+          </span>
+        )}
       </div>
 
-
-      <p className="
-        font-medium
-        text-gray-700
-        group-hover:text-red-500
-        transition
-      ">
-        {text}
-      </p>
-
-
-    </motion.div>
+      <div className="min-w-0 flex-1">
+        <p className="font-sans text-xs sm:text-sm font-bold text-slate-800 group-hover:text-red-600 transition truncate">
+          {text}
+        </p>
+        {level && (
+          <p className="font-mono text-[10px] text-slate-400 group-hover:text-red-400 transition truncate">
+            {level}
+          </p>
+        )}
+      </div>
+    </div>
   );
 };
 

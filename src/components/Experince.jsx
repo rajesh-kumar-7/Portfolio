@@ -1,107 +1,129 @@
 import React from "react";
 import { motion } from "motion/react";
-import { FaBriefcase } from "react-icons/fa";
-import { FaLocationDot } from "react-icons/fa6";
-import { MdDateRange } from "react-icons/md";
+import { FiBriefcase, FiMapPin, FiCalendar, FiCheck } from "react-icons/fi";
 
 const Experience = () => {
   return (
     <motion.section
       id="experience"
-      initial={{ opacity: 0, y: 60 }}
+      initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8 }}
+      transition={{ duration: 0.6 }}
       viewport={{ once: true }}
-      className="min-h-screen px-6 md:px-16 lg:px-24 py-20"
+      className="relative min-h-screen px-4 sm:px-8 md:px-16 lg:px-24 py-20 bg-voxel-grid"
     >
-      {/* Heading */}
-      <div className="text-center">
-        <motion.h1
-          initial={{ opacity: 0, y: -40 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7 }}
-          viewport={{ once: true }}
-          className="mouse-memoirs-regular text-red-500 text-6xl"
-        >
-          EXPERIENCE
-        </motion.h1>
+      <div className="max-w-5xl mx-auto">
+        {/* Storyboard Chapter Header */}
+        <div className="text-center max-w-2xl mx-auto">
+          <div className="inline-flex items-center gap-2 rounded-lg border-2 border-slate-900 bg-white px-3 py-1 font-pixel text-xs text-red-600 shadow-[2px_2px_0px_0px_#ef4444]">
+            <FiBriefcase className="text-sm" />
+            <span>CHAPTER 05: QUEST LOG</span>
+          </div>
+          <h2 className="mt-3 text-3xl sm:text-4xl md:text-5xl font-extrabold tracking-tight text-slate-900 font-sans">
+            Work <span className="text-red-600">Experience</span>
+          </h2>
+          <p className="mt-3 text-slate-600 text-sm sm:text-base leading-relaxed">
+            Professional software development internship with end-to-end production ownership.
+          </p>
+        </div>
 
-        <p className="text-gray-500 mt-2">
-          My professional journey
-        </p>
-      </div>
-
-      {/* Experience Card */}
-      <motion.div
-        initial={{ opacity: 0, y: 50 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.7 }}
-        viewport={{ once: true }}
-        whileHover={{ y: -8 }}
-        className="max-w-4xl mx-auto mt-12 bg-white border border-gray-200 rounded-3xl shadow-lg hover:shadow-2xl transition-all p-8"
-      >
-        {/* Top */}
-        <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-6">
-
-          <div className="flex gap-5">
-            <div className="bg-red-100 p-4 rounded-2xl h-fit">
-              <FaBriefcase className="text-red-500 text-3xl" />
-            </div>
-
-            <div>
-              <h2 className="text-2xl font-bold">
-                MERN Stack Developer Intern
-              </h2>
-
-              <p className="text-red-500 font-semibold text-lg mt-1">
-                The Falcon Technology
-              </p>
-
-              <div className="flex items-center gap-2 text-gray-600 mt-2">
-                <FaLocationDot />
-                <span>Mohali, Punjab</span>
+        {/* Experience Story Card */}
+        <div className="mt-12 block-card p-6 sm:p-8">
+          {/* Top Banner */}
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-slate-900 pb-5">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border-2 border-slate-900 bg-red-500 text-white shadow-[2px_2px_0px_0px_#0f172a]">
+                <FiBriefcase className="text-xl" />
               </div>
 
-              <div className="flex items-center gap-2 text-gray-600 mt-2">
-                <MdDateRange />
-                <span>15 June 2026 – 30 July 2026 • 45 Days</span>
+              <div>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 font-sans">
+                  Full Stack Developer Intern
+                </h3>
+                <p className="text-base font-semibold text-red-600">
+                  The Falcon Technology
+                </p>
+              </div>
+            </div>
+
+            <div className="font-mono text-xs text-slate-600 space-y-1 sm:text-right">
+              <div className="flex sm:justify-end items-center gap-1.5 font-bold text-slate-900">
+                <FiCalendar className="text-red-500" />
+                <span>Jun 2026 – Jul 2026</span>
+              </div>
+              <div className="flex sm:justify-end items-center gap-1.5">
+                <FiMapPin className="text-slate-400" />
+                <span>Mohali, Punjab • 6-Week Internship</span>
               </div>
             </div>
           </div>
 
-          <span className="bg-red-100 text-red-500 px-4 py-2 rounded-full text-sm font-medium w-fit">
-            Internship
-          </span>
-        </div>
+          {/* Context Paragraph */}
+          <div className="mt-6 text-sm sm:text-base text-slate-700 leading-relaxed font-sans">
+            <p>
+              Completed a hands-on software development internship focused on end-to-end web engineering. 
+              Primary owner of <strong className="text-slate-900">MediCare</strong>, a production doctor appointment system, managing all stages from schema architecture to cloud deployment.
+            </p>
+          </div>
 
-        {/* Description */}
-        <div className="mt-8">
-          <p className="text-gray-700 leading-7">
-            Completed a 45-day internship as a <strong>MERN Stack Developer</strong>,
-            where I worked on developing <strong>MediCare</strong>, a full-stack
-            doctor appointment booking system. During the internship, I gained
-            hands-on experience in building responsive user interfaces, developing
-            REST APIs, integrating MongoDB, implementing authentication, and
-            creating real-world web applications using the MERN stack.
-          </p>
-        </div>
+          {/* Bulleted Achievements from Resume */}
+          <div className="mt-6">
+            <h4 className="font-pixel text-xs text-red-600 font-bold uppercase tracking-wider mb-3">
+              [ KEY RESPONSIBILITIES &amp; IMPACT ]
+            </h4>
 
-        {/* Responsibilities */}
-        <div className="mt-8">
-          <h3 className="text-xl font-semibold mb-4">
-            Key Responsibilities
-          </h3>
+            <div className="space-y-3 font-sans text-xs sm:text-sm text-slate-800">
+              <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-red-100 text-red-600 text-xs font-bold">
+                  <FiCheck />
+                </span>
+                <p>
+                  <strong>Full Product Ownership:</strong> Developed MediCare, a full-stack doctor appointment platform, owning the complete engineering cycle from MongoDB schema modeling to live deployment on Vercel.
+                </p>
+              </div>
 
-          <ul className="space-y-3 text-gray-700 list-disc pl-5">
-            <li>Built the MediCare Doctor Appointment System using the MERN stack.</li>
-            <li>Developed responsive UI with React and Tailwind CSS.</li>
-            <li>Created RESTful APIs using Node.js and Express.js.</li>
-            <li>Integrated MongoDB for data storage and management.</li>
-            <li>Implemented authentication and appointment booking features.</li>
-            <li>Used Git and GitHub for version control.</li>
-          </ul>
+              <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-red-100 text-red-600 text-xs font-bold">
+                  <FiCheck />
+                </span>
+                <p>
+                  <strong>Secure RESTful APIs:</strong> Engineered robust backend endpoints with Node.js &amp; Express.js, implementing JWT authentication with role-based access control (RBAC) across patient, doctor, and admin portals.
+                </p>
+              </div>
+
+              <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-red-100 text-red-600 text-xs font-bold">
+                  <FiCheck />
+                </span>
+                <p>
+                  <strong>Responsive Interface:</strong> Designed and built mobile-first, component-based user interfaces with React.js and Tailwind CSS.
+                </p>
+              </div>
+
+              <div className="flex items-start gap-3 rounded-xl border border-slate-200 bg-slate-50/60 p-3.5">
+                <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded bg-red-100 text-red-600 text-xs font-bold">
+                  <FiCheck />
+                </span>
+                <p>
+                  <strong>DevOps &amp; Version Control:</strong> Maintained team code with Git and GitHub, integrating automated continuous deployment to Vercel.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          {/* Tech Badges */}
+          <div className="mt-6 pt-4 border-t border-slate-100 flex flex-wrap gap-2">
+            {["React.js", "Node.js", "Express.js", "MongoDB", "JWT Auth", "Tailwind CSS", "Vercel", "Git"].map((tech, i) => (
+              <span
+                key={i}
+                className="rounded-md border border-slate-300 bg-white px-2.5 py-1 text-xs font-mono font-medium text-slate-700"
+              >
+                {tech}
+              </span>
+            ))}
+          </div>
         </div>
-      </motion.div>
+      </div>
     </motion.section>
   );
 };
